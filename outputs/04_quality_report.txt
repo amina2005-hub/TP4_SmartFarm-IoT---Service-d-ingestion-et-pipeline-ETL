@@ -1,0 +1,82 @@
+==================================================
+RAPPORT DE QUALITÉ DES DONNÉES
+Généré le: 2026-03-03 15:27:35
+==================================================
+
+1. STATISTIQUES GÉNÉRALES
+   - Lignes originales: 24
+   - Lignes après nettoyage: 11
+   - Colonnes: 11
+
+2. QUALITÉ DES DONNÉES ORIGINALES
+
+   2.1 Valeurs manquantes (original):
+      - pm25: 2 (8.3%)
+      - pm10: 2 (8.3%)
+      - ozone: 12 (50.0%)
+      - no2: 12 (50.0%)
+      - battery_level: 6 (25.0%)
+
+3. TRANSFORMATIONS APPLIQUÉES
+   - Doublons supprims: 13
+   - ozone: 5 valeurs non numriques converties en NaN
+   - no2: 5 valeurs non numriques converties en NaN
+   - battery_level: 2 valeurs non numriques converties en NaN
+   - Valeurs manquantes initiales:
+ozone            5
+no2              5
+battery_level    2
+dtype: int64
+   - Battery_level: 2 valeurs manquantes remplaces par 100
+   - Outliers dtects dans temperature: 1 valeurs
+   - Outliers dans temperature remplacs par mdiane 23.80
+   - Outliers dtects dans humidity: 1 valeurs
+   - Outliers dans humidity remplacs par mdiane 68.00
+   - Outliers dtects dans pm25: 1 valeurs
+   - Outliers dans pm25 remplacs par mdiane 13.40
+   - Outliers dtects dans pm10: 1 valeurs
+   - Outliers dans pm10 remplacs par mdiane 26.70
+   - Outliers dtects dans battery_level: 1 valeurs
+   - Outliers dans battery_level remplacs par mdiane 91.80
+
+4. DOUBLONS
+   - Doublons détectés: 13
+   - Doublons après nettoyage: 0
+
+5. STATISTIQUES DES COLONNES NUMÉRIQUES
+       temperature   humidity       pm25       pm10      ozone        no2  irrigation_state  battery_level
+count    11.000000  11.000000  11.000000  11.000000   6.000000   6.000000         11.000000      11.000000
+mean     23.518182  69.618182  13.918182  28.654545  40.666667  22.133333          0.545455      91.772727
+std       2.945443   7.382251   6.184467  12.224677   9.297240   5.859579          0.522233       7.629691
+min      18.500000  55.300000   5.600000  12.800000  28.500000  15.200000          0.000000      76.400000
+25%      21.900000  65.650000   9.700000  20.600000  33.625000  18.375000          0.000000      88.100000
+50%      23.800000  68.000000  13.400000  26.700000  41.900000  21.600000          1.000000      91.800000
+75%      25.150000  73.900000  17.000000  34.600000  46.800000  24.450000          1.000000      97.850000
+max      28.900000  82.100000  25.700000  52.100000  52.400000  31.700000          1.000000     100.000000
+
+6. NOUVELLES FEATURES CRÉÉES
+   - heat_index
+   - temp_variation
+   - hour
+   - air_quality_index
+   - period
+
+7. RÉSUMÉ DES CORRECTIONS
+
+   7.1 Corrections d'outliers:
+      Outliers dtects dans temperature: 1 valeurs
+      Outliers dans temperature remplacs par mdiane 23.80
+      Outliers dtects dans humidity: 1 valeurs
+      Outliers dans humidity remplacs par mdiane 68.00
+      Outliers dtects dans pm25: 1 valeurs
+      Outliers dans pm25 remplacs par mdiane 13.40
+      Outliers dtects dans pm10: 1 valeurs
+      Outliers dans pm10 remplacs par mdiane 26.70
+      Outliers dtects dans battery_level: 1 valeurs
+      Outliers dans battery_level remplacs par mdiane 91.80
+
+   7.2 Valeurs normalisées - irrigation_state: [1 0]
+
+==================================================
+FIN DU RAPPORT
+==================================================

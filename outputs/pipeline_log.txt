@@ -1,0 +1,15 @@
+[2026-03-03 15:27:35] Démarrage du pipeline ETL pour readings_20260303.jsonl
+[2026-03-03 15:27:35] Étape 1: Chargement des données
+[2026-03-03 15:27:35]    - 24 lignes chargées
+[2026-03-03 15:27:35]    - 11 colonnes
+[2026-03-03 15:27:35] 
+Étape 2: Nettoyage des données
+[2026-03-03 15:27:35]    - 11 lignes après nettoyage
+[2026-03-03 15:27:35]    - Données nettoyées sauvegardées: outputs\02_cleaned.csv
+[2026-03-03 15:27:35] 
+Étape 3: Création de features dérivées
+[2026-03-03 15:27:35]    - Nouvelles features créées: ['heat_index', 'temp_variation', 'hour', 'air_quality_index', 'period']
+[2026-03-03 15:27:35]    - Données avec features sauvegardées: outputs\03_with_features.csv
+[2026-03-03 15:27:35] 
+Étape 4: Génération du rapport de qualité
+[2026-03-03 15:27:35]    - Rapport sauvegardé: outputs\04_quality_report.txt

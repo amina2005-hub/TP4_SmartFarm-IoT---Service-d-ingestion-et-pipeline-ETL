@@ -1,0 +1,48 @@
+2026-03-03 15:27:32,792 - __main__ - INFO - Démarrage de l'application - Mode: etl
+2026-03-03 15:27:32,793 - __main__ - INFO - Arguments: Namespace(mode='etl', host='localhost', port=9999, file=None, debug=False)
+2026-03-03 15:27:32,794 - __main__ - INFO - Répertoire vérifié/créé: data/raw
+2026-03-03 15:27:32,795 - __main__ - INFO - Répertoire vérifié/créé: data/processed
+2026-03-03 15:27:32,796 - __main__ - INFO - Répertoire vérifié/créé: logs
+2026-03-03 15:27:32,797 - __main__ - INFO - Répertoire vérifié/créé: outputs
+2026-03-03 15:27:32,798 - __main__ - INFO - 🚀 Démarrage du pipeline ETL
+2026-03-03 15:27:35,265 - __main__ - INFO - 📂 Fichier le plus récent: data\raw\readings_20260303.jsonl
+2026-03-03 15:27:35,266 - src.etl.pipeline - INFO - Démarrage du pipeline ETL pour readings_20260303.jsonl
+2026-03-03 15:27:35,266 - src.etl.pipeline - INFO - Étape 1: Chargement des données
+2026-03-03 15:27:35,304 - src.etl.pipeline - INFO -    - 24 lignes chargées
+2026-03-03 15:27:35,305 - src.etl.pipeline - INFO -    - 11 colonnes
+2026-03-03 15:27:35,320 - src.etl.pipeline - INFO - 
+Étape 2: Nettoyage des données
+2026-03-03 15:27:35,342 - src.etl.cleaner - INFO - [CLEANING] Doublons supprimés: 13
+2026-03-03 15:27:35,350 - src.etl.cleaner - INFO - [CLEANING] ozone: 5 valeurs non numériques converties en NaN
+2026-03-03 15:27:35,352 - src.etl.cleaner - INFO - [CLEANING] no2: 5 valeurs non numériques converties en NaN
+2026-03-03 15:27:35,356 - src.etl.cleaner - INFO - [CLEANING] battery_level: 2 valeurs non numériques converties en NaN
+2026-03-03 15:27:35,362 - src.etl.cleaner - INFO - [CLEANING] Valeurs manquantes initiales:
+ozone            5
+no2              5
+battery_level    2
+dtype: int64
+2026-03-03 15:27:35,365 - src.etl.cleaner - INFO - [CLEANING] Battery_level: 2 valeurs manquantes remplacées par 100
+2026-03-03 15:27:35,375 - src.etl.cleaner - INFO - [CLEANING] Outliers détectés dans temperature: 1 valeurs
+2026-03-03 15:27:35,378 - src.etl.cleaner - INFO - [CLEANING] Outliers dans temperature remplacés par médiane 23.80
+2026-03-03 15:27:35,383 - src.etl.cleaner - INFO - [CLEANING] Outliers détectés dans humidity: 1 valeurs
+2026-03-03 15:27:35,385 - src.etl.cleaner - INFO - [CLEANING] Outliers dans humidity remplacés par médiane 68.00
+2026-03-03 15:27:35,393 - src.etl.cleaner - INFO - [CLEANING] Outliers détectés dans pm25: 1 valeurs
+2026-03-03 15:27:35,398 - src.etl.cleaner - INFO - [CLEANING] Outliers dans pm25 remplacés par médiane 13.40
+2026-03-03 15:27:35,398 - src.etl.cleaner - INFO - [CLEANING] Outliers détectés dans pm10: 1 valeurs
+2026-03-03 15:27:35,398 - src.etl.cleaner - INFO - [CLEANING] Outliers dans pm10 remplacés par médiane 26.70
+2026-03-03 15:27:35,406 - src.etl.cleaner - INFO - [CLEANING] Outliers détectés dans battery_level: 1 valeurs
+2026-03-03 15:27:35,418 - src.etl.cleaner - INFO - [CLEANING] Outliers dans battery_level remplacés par médiane 91.80
+2026-03-03 15:27:35,426 - src.etl.pipeline - INFO -    - 11 lignes après nettoyage
+2026-03-03 15:27:35,426 - src.etl.pipeline - INFO -    - Données nettoyées sauvegardées: outputs\02_cleaned.csv
+2026-03-03 15:27:35,433 - src.etl.pipeline - INFO - 
+Étape 3: Création de features dérivées
+2026-03-03 15:27:35,453 - src.etl.pipeline - INFO -    - Nouvelles features créées: ['heat_index', 'temp_variation', 'hour', 'air_quality_index', 'period']
+2026-03-03 15:27:35,458 - src.etl.pipeline - INFO -    - Données avec features sauvegardées: outputs\03_with_features.csv
+2026-03-03 15:27:35,458 - src.etl.pipeline - INFO - 
+Étape 4: Génération du rapport de qualité
+2026-03-03 15:27:35,507 - src.etl.pipeline - INFO -    - Rapport sauvegardé: outputs\04_quality_report.txt
+2026-03-03 15:27:35,512 - src.etl.pipeline - INFO - 
+Pipeline ETL terminé avec succès!
+2026-03-03 15:27:35,512 - __main__ - INFO - ✅ ETL terminé avec succès en 0.25s
+2026-03-03 15:27:35,514 - __main__ - INFO - 📁 Fichiers générés dans outputs/: 5 fichiers
+2026-03-03 15:27:35,518 - __main__ - INFO - 🏁 Application terminée
